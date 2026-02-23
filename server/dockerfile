@@ -1,0 +1,61 @@
+FROM golang:1.24.4 AS build
+
+WORKDIR /app
+
+COPY go.mod go.sum ./
+
+RUN go mod download
+
+COPY . ./
+
+RUN CGO_ENABLED=0 GOOS=linux go build -o build/main cmd/main.go
+
+FROM alpine:latest
+
+
+COPY --from=build /app/build/* /opt/cmd/
+# COPY --from=build /app/.env /opt/cmd/
+
+ENTRYPOINT [ "/opt/cmd/main" ]
+CMD [ "run" ]
+
+########
+
+# FROM golang:1.22 AS build
+
+# WORKDIR /app
+
+# COPY go.mod go.sum ./
+
+# RUN go mod download
+
+# ADD ./ /app
+
+# RUN CGO_ENABLED=0 GOOS=linux go build -o build/main server/cmd/main.go
+
+# ENTRYPOINT [ "/app/build/main" ]
+# CMD [ "run" ]
+
+#######
+
+# FROM golang:1.22 AS builder
+
+# WORKDIR /app
+
+# COPY go.mod go.sum ./
+# RUN go mod download
+
+# COPY . .
+# RUN CGO_ENABLED=0 GOOS=linux go build -o /app/build/main server/cmd/main.go
+
+# FROM alpine:latest
+
+# RUN apk --no-cache add ca-certificates
+
+# WORKDIR /opt/cmd/
+
+# COPY --from=builder /app/build/main .
+# COPY --from=builder /app/server/config.yml .
+
+# ENTRYPOINT [ "/opt/cmd/main" ]
+# CMD [ "run" ]

@@ -1,0 +1,12 @@
+.idea
+.vscode
+
+pgdata/
+build/
+.yaml
+.env
+*.exe
+
+./db.sql
+
+README_CHAT.md

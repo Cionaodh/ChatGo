@@ -1,0 +1,4 @@
+client:
+  scheme: ws
+  host: localhost:8085
+  path: /
